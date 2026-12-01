@@ -415,7 +415,7 @@
     G.audio.init();
     const p = localPos(e);
     pointer.x = p.x; pointer.y = p.y; pointer.inside = true; pointer.touch = e.pointerType === 'touch';
-    pointer.swing = 1;
+    pointer.swing = 1; pointer.sparked = false;
     // mole hit-test
     if (moleFx && moleFx.state === 'up' && G.S.mole) {
       const mx = W * moleFx.x, my = groundY - 20 * k;
@@ -438,6 +438,7 @@
     if (fx.shake > 0) { fx.shakeX = rand(-1, 1) * fx.shake; fx.shakeY = rand(-1, 1) * fx.shake; fx.shake *= Math.pow(0.0015, dt); if (fx.shake < 0.3) fx.shake = 0; } else { fx.shakeX = fx.shakeY = 0; }
     if (G.core.abilityActive('quake')) { fx.shakeX += rand(-3, 3); fx.shakeY += rand(-2, 2); fx.quakePebble -= dt; if (fx.quakePebble <= 0) { fx.quakePebble = 0.05; addPart({ type: 'chip', x: rand(0, W), y: rand(0, H * 0.1), vx: 0, vy: rand(0, 60), g: 900, size: rand(2, 5) * k, col: shade(biome().rock, -0.2), life: 1.2, rot: 0, vr: rand(-5, 5) }); } }
     fx.flash = Math.max(0, fx.flash - dt * 2.2);
+    pointer.swing = Math.max(0, pointer.swing - dt * 4.5);
     fx.dip = Math.max(0, fx.dip - dt * 2.5);
     if (bg.fade > 0) bg.fade = Math.max(0, bg.fade - dt * 0.8);
     if (fx.rushCoins > 0) {
@@ -907,15 +908,53 @@
 
   function drawCursor() {
     if (!pointer.inside || pointer.touch) return;
-    pointer.swing = Math.max(0, pointer.swing - 0.12);
+    // Classic upright pickaxe. Pivot = bottom of handle; the left point of the head is the hotspot.
+    // On click it starts raised and chops down to rest, landing the point on the cursor.
+    const s = 0.78, rest = -0.55;
+    const sw = pointer.swing; // 1 → 0 after a click
+    const lift = sw > 0.75 ? (1 - sw) / 0.25 : ease.inCubic(sw / 0.75); // quick raise, fast chop down
+    const ang = rest + lift * 0.85;
+    const tipX = -34, tipY = -40;
+    const ca = Math.cos(rest), sa = Math.sin(rest);
+    const ox = (tipX * ca - tipY * sa) * s, oy = (tipX * sa + tipY * ca) * s;
     c.save();
-    c.translate(pointer.x + 14, pointer.y - 8);
-    c.rotate(-0.4 - pointer.swing * 0.9 + 0.9 * (1 - pointer.swing) * 0);
-    c.scale(0.55, 0.55);
-    c.translate(-4, -54);
-    c.rotate(0.6);
-    G.art.drawPickaxeTool(c, G.core.pickTier(G.S.pickLevel));
+    c.translate(pointer.x - ox, pointer.y - oy);
+    c.rotate(ang);
+    c.scale(s, s);
+    drawClassicPick(c);
     c.restore();
+    if (sw > 0 && sw < 0.12 && !pointer.sparked) {
+      pointer.sparked = true;
+      for (let i = 0; i < 4; i++) addPart({ type: 'spark', x: pointer.x, y: pointer.y, vx: rand(-120, 120), vy: rand(-160, -40), g: 500, size: 2, col: '#fff1b8', life: 0.25 });
+    }
+  }
+
+  function drawClassicPick(g) {
+    const OUT = G.art.OUT;
+    // handle
+    g.save();
+    G.art.rr(g, -3.8, -60, 7.6, 62, 3.5);
+    const hg = g.createLinearGradient(-4, 0, 4, 0);
+    hg.addColorStop(0, '#b07a45'); hg.addColorStop(0.5, '#8a5a2e'); hg.addColorStop(1, '#5e3a1c');
+    g.fillStyle = hg; g.fill(); g.lineWidth = 2.6; g.strokeStyle = OUT; g.stroke();
+    // grip wrap
+    g.strokeStyle = '#3a2416'; g.lineWidth = 2;
+    for (let y = -14; y <= -2; y += 4) { g.beginPath(); g.moveTo(-3.8, y + 1.5); g.lineTo(3.8, y - 1.5); g.stroke(); }
+    // head (double-pointed crescent arching up)
+    g.beginPath();
+    g.moveTo(-34, -40);
+    g.quadraticCurveTo(0, -82, 34, -40);
+    g.quadraticCurveTo(0, -64, -34, -40);
+    g.closePath();
+    const ig = g.createLinearGradient(0, -66, 0, -48);
+    ig.addColorStop(0, '#e9eef2'); ig.addColorStop(1, '#7b8691');
+    g.fillStyle = ig; g.fill(); g.lineWidth = 2.8; g.lineJoin = 'round'; g.strokeStyle = OUT; g.stroke();
+    // shine
+    g.beginPath(); g.moveTo(-24, -47); g.quadraticCurveTo(-8, -62, 8, -60);
+    g.strokeStyle = 'rgba(255,255,255,0.75)'; g.lineWidth = 2; g.lineCap = 'round'; g.stroke();
+    // collar
+    G.art.rr(g, -6.5, -64, 13, 11, 2.5); g.fillStyle = '#5d6670'; g.fill(); g.lineWidth = 2.2; g.strokeStyle = OUT; g.stroke();
+    g.restore();
   }
 
   function frame(dt) { update(dt); draw(); }
