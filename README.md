@@ -1,4 +1,4 @@
-# Deep Delve ⛏️
+# Idle Minor ⛏️
 
 An idle mining game with hand-animated cartoon characters. Tap the rock, hire a crew of ten quirky miners,
 dig through ten biomes, smash boss rocks before their timer runs out, and Cave-In for permanent Relics.
