@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Deep Delve</title>
+  <meta name="description" content="An idle mining adventure: hire a crew of cartoon miners, dig through ten biomes, smash boss rocks and cave in for relics.">
+  <meta name="theme-color" content="#140f1c">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M12 18c14-10 30-10 42 0l-4 6c-10-6-22-6-34 0z' fill='%23ffd23f' stroke='%231a1220' stroke-width='3'/><rect x='29' y='20' width='6' height='38' rx='3' fill='%23a0703a' stroke='%231a1220' stroke-width='3'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffd23f" stroke="#1a1220" stroke-width="2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#c9961a" stroke-width="2"/><path d="M8 8.5a6 6 0 0 1 4-2" stroke="#fff6c2" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+      <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z" fill="#5ef0ff" stroke="#1a1220" stroke-width="2" stroke-linejoin="round"/><path d="M2 9h20M9 3l3 6 3-6M12 9v13" stroke="#1a8ea0" stroke-width="1.4" fill="none"/></symbol>
+      <symbol id="i-relic" viewBox="0 0 24 24"><path d="M12 2l3 7 7 1-5 5 1.5 7L12 18.5 5.5 22 7 15 2 10l7-1z" fill="#c77dff" stroke="#1a1220" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.5" fill="#f3d9ff"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm8.5 3.5l2-1.5-2-3.5-2.4.8a7 7 0 0 0-1.8-1L15.8 4h-4l-.5 2.8a7 7 0 0 0-1.8 1L7 7 5 10.5 7 12l-2 1.5L7 17l2.4-.8a7 7 0 0 0 1.8 1l.5 2.8h4l.5-2.8a7 7 0 0 0 1.8-1L20.5 17l2-3.5z" fill="currentColor"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10h4v10zm6 0V4h4v16zm6 0v-7h4v7z" fill="currentColor"/></symbol>
+      <symbol id="i-strike" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-2 8 9-12h-7z" fill="currentColor"/></symbol>
+      <symbol id="i-gearab" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM11 1h2l.5 3h-3zm0 22h2l.5-3h-3zM1 11v2l3 .5v-3zm22 0v2l-3 .5v-3zM4.2 3.5l1.4-1.4 1.8 2.5-1.7 1.7zm14.2 14.2l1.4-1.4-2.5-1.8-1.7 1.7zM3.5 19.8l1.4 1.4 1.8-2.5-1.7-1.7zM17.7 5.6l1.7 1.7 2.5-1.8-1.4-1.4z" fill="currentColor"/></symbol>
+      <symbol id="i-clover" viewBox="0 0 24 24"><circle cx="8" cy="8" r="4.5" fill="currentColor"/><circle cx="16" cy="8" r="4.5" fill="currentColor"/><circle cx="8" cy="16" r="4.5" fill="currentColor"/><circle cx="16" cy="16" r="4.5" fill="currentColor"/><path d="M12 12l5 10" stroke="currentColor" stroke-width="2.2"/></symbol>
+      <symbol id="i-quake" viewBox="0 0 24 24"><path d="M1 13h4l2-6 3 12 3-15 3 13 2-4h5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+      <symbol id="i-pick" viewBox="0 0 24 24"><path d="M3 7c6-5 12-5 18 0l-2 2c-4-3-10-3-14 0z" fill="currentColor"/><rect x="10.8" y="7" width="2.4" height="15" rx="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 3l8 9h-5v9H9v-9H4z" fill="currentColor"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3h10v5a5 5 0 0 1-10 0zM7 5H3v2a4 4 0 0 0 4 4M17 5h4v2a4 4 0 0 1-4 4M10 14h4v3h-4zM7 21h10v-2a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2z" fill="currentColor"/></symbol>
+      <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="4" fill="currentColor"/><path d="M1 21c0-5 3.5-8 8-8s8 3 8 8z" fill="currentColor"/><circle cx="17.5" cy="8" r="3" fill="currentColor" opacity=".7"/><path d="M17 13c3.5 0 6 2.5 6 7h-4.5c0-3-1-5.2-3-6.8z" fill="currentColor" opacity=".7"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="12" rx="3" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.5" fill="none"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 4l8 8-8 8" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-skull" viewBox="0 0 24 24"><path d="M12 2a9 9 0 0 0-9 9c0 3 1.5 5 3.5 6.3V21h11v-3.7C19.5 16 21 14 21 11a9 9 0 0 0-9-9zM8.5 9.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm7 0a2 2 0 1 1 0 4 2 2 0 0 1 0-4z" fill="currentColor"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8a5 5 0 0 1 0 8M19 5a9 9 0 0 1 0 14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="app">
+    <main id="layout">
+      <section id="stage" aria-label="Mine">
+        <canvas id="game"></canvas>
+
+        <div id="hud-top">
+          <div id="resources">
+            <div class="res res-gold" id="res-gold" title="Gold"><svg class="ico"><use href="#i-coin"/></svg><div><b id="gold-val">0</b><small id="gold-rate">+0/s</small></div></div>
+            <div class="res res-gem" id="res-gems" title="Gems"><svg class="ico"><use href="#i-gem"/></svg><b id="gem-val">0</b></div>
+            <div class="res res-relic" id="res-relics" title="Relics (each unspent relic: +5% damage &amp; gold)"><svg class="ico"><use href="#i-relic"/></svg><b id="relic-val">0</b></div>
+          </div>
+          <div id="menu-buttons">
+            <button class="icon-btn" id="btn-stats" title="Statistics" aria-label="Statistics"><svg><use href="#i-chart"/></svg></button>
+            <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings"><svg><use href="#i-gear"/></svg></button>
+          </div>
+        </div>
+
+        <div id="depth-bar">
+          <button class="nav-btn" id="depth-prev" aria-label="Previous depth"><svg><use href="#i-left"/></svg></button>
+          <div id="depth-info">
+            <div id="depth-title"><span id="depth-num">Depth 1</span><span id="biome-name">Mossy Quarry</span></div>
+            <div id="depth-pips"></div>
+          </div>
+          <button class="nav-btn" id="depth-next" aria-label="Next depth"><svg><use href="#i-right"/></svg></button>
+          <button class="chip-btn" id="auto-btn" title="Automatically advance to the next depth">Auto ✓</button>
+          <button class="chip-btn danger" id="boss-btn" hidden>Fight Boss!</button>
+        </div>
+
+        <div id="boss-bar" hidden>
+          <div class="boss-head"><svg><use href="#i-skull"/></svg><span id="boss-name">Boss</span><span id="boss-time">30.0s</span></div>
+          <div class="bar"><div class="fill" id="boss-hp"></div><span id="boss-hp-text"></span></div>
+          <div class="bar thin"><div class="fill timer" id="boss-timer"></div></div>
+        </div>
+
+        <div id="buffs"></div>
+        <div id="combo" hidden><span>COMBO</span><b id="combo-val">0</b><div class="bar"><div class="fill" id="combo-fill"></div></div></div>
+        <div id="hint" hidden></div>
+        <div id="title-card" hidden><small id="tc-sub">Biome 1</small><h2 id="tc-title">Mossy Quarry</h2></div>
+        <div id="abilities"></div>
+      </section>
+
+      <aside id="panel">
+        <nav id="tabs" role="tablist">
+          <button class="tab active" data-tab="miners"><svg><use href="#i-people"/></svg><span>Miners</span><i class="dot"></i></button>
+          <button class="tab" data-tab="upgrades"><svg><use href="#i-up"/></svg><span>Upgrades</span><i class="dot"></i></button>
+          <button class="tab" data-tab="gear"><svg><use href="#i-pick"/></svg><span>Pickaxe</span><i class="dot"></i></button>
+          <button class="tab" data-tab="relics"><svg><use href="#i-relic"/></svg><span>Cave-In</span><i class="dot"></i></button>
+          <button class="tab" data-tab="gems"><svg><use href="#i-gem"/></svg><span>Gems</span><i class="dot"></i></button>
+          <button class="tab" data-tab="trophies"><svg><use href="#i-trophy"/></svg><span>Trophies</span><i class="dot"></i></button>
+        </nav>
+        <div id="buybar">
+          <span>Buy</span>
+          <button data-amt="1" class="active">×1</button><button data-amt="10">×10</button><button data-amt="25">×25</button><button data-amt="max">MAX</button>
+          <div id="dps-summary"><span>Miners <b id="sum-dps">0</b>/s</span><span>Tap <b id="sum-tap">0</b></span></div>
+        </div>
+        <div id="tab-content"></div>
+      </aside>
+    </main>
+    <div id="toasts" aria-live="polite"></div>
+    <div id="modal-root"></div>
+  </div>
+
+  <script src="js/util.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
