@@ -1,4 +1,4 @@
-/* Deep Delve — canvas scene: backgrounds, actors, rock, particles, effects, input */
+/* Idle Minor — canvas scene: backgrounds, actors, rock, particles, effects, input */
 (function (G) {
   'use strict';
   const { rand, randInt, pick, clamp, lerp, ease, rgba, shade, mix } = G;

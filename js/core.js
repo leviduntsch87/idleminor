@@ -1,4 +1,4 @@
-/* Deep Delve — headless game core: state, formulas, actions, tick, save/load */
+/* Idle Minor — headless game core: state, formulas, actions, tick, save/load */
 (function (G) {
   'use strict';
 

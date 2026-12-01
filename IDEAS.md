@@ -1,4 +1,4 @@
-# Deep Delve — Ideas for future updates
+# Idle Minor — Ideas for future updates
 
 Ordered roughly by how much they'd add relative to effort.
 

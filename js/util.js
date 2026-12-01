@@ -1,4 +1,4 @@
-/* Deep Delve — utilities: formatting, math, RNG, event bus */
+/* Idle Minor — utilities: formatting, math, RNG, event bus */
 (function (G) {
   'use strict';
 

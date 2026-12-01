@@ -1,4 +1,4 @@
-/* Deep Delve — procedural cartoon art: miners, rocks, bosses, mole, pickaxes.
+/* Idle Minor — procedural cartoon art: miners, rocks, bosses, mole, pickaxes.
    All characters are drawn around their feet at (0,0), ~100 units tall, facing +x. */
 (function (G) {
   'use strict';

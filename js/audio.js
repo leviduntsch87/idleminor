@@ -1,4 +1,4 @@
-/* Deep Delve — synthesised sound effects and generative music (WebAudio, no files) */
+/* Idle Minor — synthesised sound effects and generative music (WebAudio, no files) */
 (function (G) {
   'use strict';
   let ctx = null, master, sfxBus, musicBus, noiseBuf, delay, delayGain;

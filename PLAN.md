@@ -1,4 +1,4 @@
-# Deep Delve — Idle Mining Game: Design Plan
+# Idle Minor — Idle Mining Game: Design Plan
 
 An original idle/clicker mining game with hand-animated (procedurally drawn) cartoon characters,
 a descent through ten themed biomes, boss rocks, active abilities, upgrades, and a prestige loop.

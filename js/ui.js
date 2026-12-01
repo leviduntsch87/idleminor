@@ -1,4 +1,4 @@
-/* Deep Delve — DOM user interface: HUD, panels, modals, toasts, tutorial */
+/* Idle Minor — DOM user interface: HUD, panels, modals, toasts, tutorial */
 (function (G) {
   'use strict';
   const $ = s => document.querySelector(s);

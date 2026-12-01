@@ -1,4 +1,4 @@
-/* Deep Delve — bootstrap and main loop */
+/* Idle Minor — bootstrap and main loop */
 (function (G) {
   'use strict';
   const core = G.core;

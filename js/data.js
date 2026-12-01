@@ -1,4 +1,4 @@
-/* Deep Delve — game content definitions */
+/* Idle Minor — game content definitions */
 (function (G) {
   'use strict';
 
