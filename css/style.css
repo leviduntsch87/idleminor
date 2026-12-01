@@ -44,6 +44,12 @@ b { font-weight: 600; }
 .res-gem b { color: var(--gem); }
 .res-relic b { color: var(--relic); }
 .res.bump { transform: scale(1.1); }
+#logo { position: absolute; left: 50%; top: -2px; transform: translateX(-50%) rotate(-2deg); display: flex; align-items: center; gap: 6px; pointer-events: none; white-space: nowrap;
+  font-size: 34px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; line-height: 1; color: #fff6d8;
+  text-shadow: 0 3px 0 #1a1220, 0 -1px 0 #1a1220, 2px 0 0 #1a1220, -2px 0 0 #1a1220, 0 6px 14px rgba(0, 0, 0, .55); }
+#logo .logo-b { color: var(--gold); }
+#logo .logo-pick { width: 32px; height: 32px; color: var(--gold); transform: rotate(-25deg); filter: drop-shadow(0 3px 0 #1a1220); }
+@media (max-width: 1150px) and (min-width: 961px) { #logo { font-size: 26px; } #logo .logo-pick { width: 24px; height: 24px; } }
 #menu-buttons { display: flex; gap: 6px; pointer-events: auto; }
 .icon-btn { width: 40px; height: 40px; border-radius: 12px; background: rgba(14, 10, 20, .72); border: 2px solid rgba(255, 255, 255, .08); display: grid; place-items: center; color: var(--muted); transition: color .15s, transform .1s; }
 .icon-btn:hover { color: var(--text); }
@@ -276,19 +282,22 @@ textarea { width: 100%; min-height: 90px; border-radius: 12px; background: #120d
   .res b { font-size: 15px; }
   .res-gold b { font-size: 17px; }
   .icon-btn { width: 34px; height: 34px; }
-  #depth-bar { top: 52px; gap: 4px; padding: 4px 6px; }
+  #hud-top { top: 40px; }
+  #logo { position: fixed; top: 8px; font-size: 22px; }
+  #logo .logo-pick { width: 22px; height: 22px; }
+  #depth-bar { top: 84px; gap: 4px; padding: 4px 6px; }
   #depth-info { min-width: 120px; }
   #depth-num { font-size: 16px; }
   #biome-name { font-size: 11px; }
   .pip { width: 8px; height: 8px; }
   .nav-btn { width: 28px; height: 28px; }
-  #boss-bar, #buffs, #combo { top: 108px; }
+  #boss-bar, #buffs, #combo { top: 140px; }
   #combo { width: 90px; }
   #combo b { font-size: 22px; }
   .ability { width: 48px; height: 48px; border-radius: 14px; }
   .ability svg { width: 22px; height: 22px; }
   #abilities { gap: 6px; bottom: 8px; }
-  #hint { bottom: auto; top: 150px; font-size: 13px; padding: 8px 12px; }
+  #hint { bottom: auto; top: 184px; font-size: 13px; padding: 8px 12px; }
   .toast { min-width: 0; width: 100%; padding: 7px 10px; font-size: 13px; }
   .toast .ti { width: 28px; height: 28px; }
   .toast b { font-size: 13.5px; }
